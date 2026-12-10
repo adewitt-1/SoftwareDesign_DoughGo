@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "voG2njT6W8o=",
+  "dgSpecHash": "ZZmAJtORHPQ=",
   "success": true,
   "projectFilePath": "C:\\Users\\aryan\\Downloads\\SoftwareDesign_DoughGo\\SoftwareDesign_DoughGo\\SoftwareDesign_DoughGo.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\aryan\\.nuget\\packages\\microsoft.entityframeworkcore.tools\\11.0.1\\microsoft.entityframeworkcore.tools.11.0.1.nupkg.sha512"
+  ],
   "logs": []
 }
