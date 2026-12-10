@@ -55,18 +55,6 @@ public class ExtraWhippedDecorator : IDrink
         set => _drink.IsIced = value;
     }
 
-    public string Size
-    {
-        get => _drink.Size;
-        set => _drink.Size = value;
-    }
-
-    public string MilkOption
-    {
-        get => _drink.MilkOption;
-        set => _drink.MilkOption = value;
-    }
-
     public string AddedFlavor
     {
         get => _drink.AddedFlavor;

@@ -10,7 +10,5 @@ public class Coffee : IDrink
     public int Calories { get; set; }
     public bool IsCaffeinated { get; set; }
     public bool IsIced { get; set; }
-    public string Size { get; set; }
-    public string MilkOption { get; set; }
     public string AddedFlavor { get; set; }
 }

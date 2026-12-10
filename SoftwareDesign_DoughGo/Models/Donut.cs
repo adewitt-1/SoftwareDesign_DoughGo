@@ -11,6 +11,5 @@ namespace SoftwareDesign_DoughGo.Models
         public bool IsVegan { get; set; }
         public bool IsServedWarm { get; set; }
         public string DonutShape { get; set; }
-        public string Flavor { get; set; }
     }
 }
