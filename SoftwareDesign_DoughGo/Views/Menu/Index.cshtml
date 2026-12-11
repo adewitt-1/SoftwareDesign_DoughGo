@@ -1,2 +1,56 @@
-<h1>Our Menu</h1>
-<p>Explore our delicious donuts and coffee!</p>
+@model SoftwareDesign_DoughGo.Models.MenuViewModel
+
+@{
+    ViewData["Title"] = "Menu";
+}
+
+<div class="menu-heading">
+    <h1>Our Menu</h1>
+    <p>Freshly made favorites, ready when you are.</p>
+</div>
+
+<section class="menu-section">
+    <h2>Donuts</h2>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var donut in Model.Donuts)
+        {
+            <div class="col">
+                <div class="card h-100 menu-card">
+                    <div class="card-body">
+                        <h5 class="card-title">@donut.Name</h5>
+                        <p class="card-text">
+                            Freshly made and delicious!
+                        </p>
+                        <p class="menu-price">
+                            $@donut.Price.ToString("0.00")
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="menu-section">
+    <h2>Coffee</h2>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var coffee in Model.Coffees)
+        {
+            <div class="col">
+                <div class="card h-100 menu-card">
+                    <div class="card-body">
+                        <h5 class="card-title">@coffee.Name</h5>
+                        <p class="card-text">
+                            Freshly brewed and made to order.
+                        </p>
+                        <p class="menu-price">
+                            $@coffee.Price.ToString("0.00")
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
