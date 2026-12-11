@@ -41,12 +41,6 @@
             <div class="col">
                 <div class="card h-100 menu-card">
                     <div class="card-body">
-                        @await Html.PartialAsync(
-                        "Customization/_CoffeeCustomization",
-                        new SoftwareDesign_DoughGo.Models.CoffeeCustomizationViewModel
-                        {
-                            CoffeeId = coffee.Id
-                        })
                         <h5 class="card-title">@coffee.Name</h5>
                         <p class="card-text">
                             Freshly brewed and made to order.
@@ -54,6 +48,12 @@
                         <p class="menu-price">
                             $@coffee.Price.ToString("0.00")
                         </p>
+                        @await Html.PartialAsync(
+                        "Customization/_CoffeeCustomization",
+                        new SoftwareDesign_DoughGo.Models.CoffeeCustomizationViewModel
+                        {
+                            CoffeeId = coffee.Id
+                        })
                     </div>
                 </div>
             </div>

@@ -186,3 +186,13 @@ body {
 .coffee-customization .form-check {
     margin-bottom: 8px;
 }
+
+.coffee-customization {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 15px;
+}
+
+.coffee-customization .collapse {
+    padding-top: 15px;
+}
