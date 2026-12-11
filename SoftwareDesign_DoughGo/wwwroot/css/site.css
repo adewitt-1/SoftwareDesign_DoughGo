@@ -29,3 +29,35 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+:root {
+    --cream: #F8F3EB;
+    --coffee: #51372B;
+    --brown: #8B6350;
+    --pink: #E8B9B7;
+    --dark: #30251F;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--dark);
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background-color: var(--cream) !important;
+    border-bottom: 1px solid #E5DACE;
+}
+
+.navbar-brand {
+    color: var(--coffee) !important;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    color: var(--coffee) !important;
+}
+
+.nav-link:hover {
+    color: var(--brown) !important;
+}
