@@ -61,3 +61,63 @@ body {
 .nav-link:hover {
     color: var(--brown) !important;
 }
+
+.home-hero {
+    background-color: #EAD8C8;
+    border-radius: 20px;
+    padding: 90px 50px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 650px;
+    margin: auto;
+}
+
+.hero-subtitle {
+    color: #8B6350;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.home-hero h1 {
+    color: #51372B;
+    font-size: 3.5rem;
+    font-weight: bold;
+}
+
+.home-hero h1 span {
+    color: #A66D5A;
+}
+
+.home-hero p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.menu-button {
+    display: inline-block;
+    background-color: #51372B;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+.menu-button:hover {
+    background-color: #8B6350;
+    color: white;
+}
+
+.home-intro {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.home-intro h2 {
+    color: #51372B;
+    font-weight: bold;
+}

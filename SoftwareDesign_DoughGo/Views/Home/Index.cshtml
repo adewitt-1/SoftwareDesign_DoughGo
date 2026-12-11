@@ -1,8 +1,36 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="home-hero">
+    <div class="hero-content">
+        <p class="hero-subtitle">FRESHLY MADE. READY TO GO.</p>
+
+        <h1>Your Daily Dose of <span>Delicious.</span></h1>
+
+        <p>
+            Fresh donuts, handcrafted coffee, and little moments
+            worth slowing down for. Made fresh and ready when you are.
+        </p>
+
+        <a asp-controller="Menu" asp-action="Index" class="menu-button">
+            Explore Our Menu!
+        </a>
+    </div>
 </div>
+
+<section class="home-intro">
+    <h2>A Little Something Sweet</h2>
+    <p>
+        Whether you're grabbing your morning coffee or treating
+        yourself to something sweet, we've got you covered.
+    </p>
+    <p>
+        But don't take this seriously... This is just for my final
+        project. I don't actually own a donut shop.
+    </p>
+    <p>
+        No donuts for you.
+        Sorry.
+    </p>
+</section>
