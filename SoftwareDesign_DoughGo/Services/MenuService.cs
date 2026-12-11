@@ -1,24 +1,24 @@
-public class MenuService
+using SoftwareDesign_DoughGo.Data;
+using SoftwareDesign_DoughGo.Models;
+
+namespace SoftwareDesign_DoughGo.Services
 {
-    private readonly List<IMenuItem> _menuItems;
-
-    public MenuService()
+    public class MenuService
     {
-        _menuItems = new List<IMenuItem>();
-    }
+        private readonly ApplicationDbContext _context;
 
-    public List<IMenuItem> GetMenuItems()
-    {
-        return _menuItems;
-    }
+        public MenuService(ApplicationDbContext context)
+        {
+            _context = context;
+        }
 
-    public void AddMenuItem(IMenuItem menuItem)
-    {
-        _menuItems.Add(menuItem);
-    }
-
-    public void RemoveMenuItem(IMenuItem menuItem)
-    {
-        _menuItems.Remove(menuItem);
+        public MenuViewModel GetMenu()
+        {
+            return new MenuViewModel
+            {
+                Donuts = _context.Donuts.ToList(),
+                Coffees = _context.Coffees.ToList()
+            };
+        }
     }
 }

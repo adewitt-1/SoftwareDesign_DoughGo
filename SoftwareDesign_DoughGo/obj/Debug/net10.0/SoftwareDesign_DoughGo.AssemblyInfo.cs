@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SoftwareDesign_DoughGo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2dca323cd0f042f765c49a25dac3692f26fcb371")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cce6a627acfae9d614f18e59c356859ecabdc527")]
 [assembly: System.Reflection.AssemblyProductAttribute("SoftwareDesign_DoughGo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SoftwareDesign_DoughGo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
