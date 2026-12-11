@@ -1,0 +1,59 @@
+@model SoftwareDesign_DoughGo.Models.CoffeeCustomizationViewModel
+
+<form asp-controller="Menu"
+      asp-action="CustomizeCoffee"
+      method="post"
+      class="coffee-customization">
+
+    <input type="hidden" asp-for="CoffeeId" />
+
+    <h6>Customize Your Coffee</h6>
+
+    <label asp-for="Size">Size</label>
+    <select asp-for="Size" class="form-select mb-2">
+        <option value="Small">Small</option>
+        <option value="Medium">Medium</option>
+        <option value="Large">Large</option>
+    </select>
+
+    <label asp-for="MilkOption">Milk Option</label>
+    <select asp-for="MilkOption" class="form-select mb-2">
+        <option value="Whole">Whole</option>
+        <option value="Skim">Skim</option>
+        <option value="Soy">Soy</option>
+        <option value="Almond">Almond</option>
+    </select>
+
+    <div class="form-check">
+        <input asp-for="ExtraEspresso" class="form-check-input" />
+        <label asp-for="ExtraEspresso">
+            Extra Espresso
+        </label>
+    </div>
+
+    <div class="form-check">
+        <input asp-for="ExtraWhipped" class="form-check-input" />
+        <label asp-for="ExtraWhipped">
+            Extra Whipped Cream
+        </label>
+    </div>
+
+    <div class="form-check">
+        <input asp-for="AddDrizzle" class="form-check-input" />
+        <label asp-for="AddDrizzle">
+            Add Drizzle
+        </label>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="AddSprinkles" class="form-check-input" />
+        <label asp-for="AddSprinkles">
+            Add Sprinkles
+        </label>
+    </div>
+
+    <button type="submit" class="btn menu-button">
+        Customize!
+    </button>
+
+</form>
