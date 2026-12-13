@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using SoftwareDesign_DoughGo.Models;
 using SoftwareDesign_DoughGo.Services;
 using SoftwareDesign_DoughGo.Data;
@@ -26,38 +27,75 @@ public class MenuController : Controller
         return View(menu);
     }
 
+    
     [HttpPost]
-    public IActionResult CustomizeCoffee(
-        CoffeeCustomizationViewModel model)
+    public IActionResult CustomizeCoffee(CoffeeCustomizationViewModel model)
     {
-        var coffee = _context.Coffees
+        var originalCoffee = _context.Coffees
+            .AsNoTracking()
             .FirstOrDefault(c => c.Id == model.CoffeeId);
 
-        if (coffee == null)
+        if (originalCoffee == null)
             return NotFound();
 
-        IDrink customizedCoffee = coffee;
+        // COPY
+        IDrink coffee = new Coffee
+        {
+            Id = originalCoffee.Id,
+            Name = originalCoffee.Name,
+            Description = originalCoffee.Description,
+            Price = originalCoffee.Price,
+            ImageUrl = originalCoffee.ImageUrl,
+            Calories = originalCoffee.Calories,
+            IsCaffeinated = originalCoffee.IsCaffeinated,
+            IsIced = originalCoffee.IsIced,
+            AddedFlavor = originalCoffee.AddedFlavor
+        };
 
-        customizedCoffee = new SizeDecorator(
-            customizedCoffee, model.Size);
+
+        // COFFEE DECORATORS
+        IDrink customizedCoffee = new SizeDecorator(coffee, model.Size);
 
         customizedCoffee = new MilkOptionDecorator(
             customizedCoffee, model.MilkOption);
 
         if (model.ExtraEspresso)
-        {
-            customizedCoffee = new ExtraEspressoDecorator(
-                customizedCoffee);
-        }
+            customizedCoffee = new ExtraEspressoDecorator(customizedCoffee);
 
         if (model.ExtraWhipped)
-        {
-            customizedCoffee = new ExtraWhippedDecorator(
-                customizedCoffee);
-        }
+            customizedCoffee = new ExtraWhippedDecorator(customizedCoffee);
 
-        return View();
+
+        // SPECIAL DECORATORS (Both donuts and coffee)
+        IMenuItem customizedItem = customizedCoffee;
+
+        if (model.AddDrizzle)
+            customizedItem = new DrizzleDecorator(customizedItem);
+
+        if (model.AddSprinkles)
+            customizedItem = new SprinklesDecorator(customizedItem);
+
+
+        // VIEW MODEL
+        var result = new CustomizedCoffeeViewModel
+        {
+            Name = customizedItem.Name,
+            Description = customizedItem.Description,
+            Price = customizedItem.Price,
+            Calories = customizedCoffee.Calories,
+
+            Size = model.Size,
+            MilkOption = model.MilkOption,
+            ExtraEspresso = model.ExtraEspresso,
+            ExtraWhipped = model.ExtraWhipped,
+
+            AddDrizzle = model.AddDrizzle,
+            AddSprinkles = model.AddSprinkles
+        };
+
+        return View("CustomizedCoffee", result);
     }
+
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()

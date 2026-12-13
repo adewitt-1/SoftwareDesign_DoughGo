@@ -15,19 +15,19 @@ public class ExtraWhippedDecorator : IDrink
 
     public string Name
     {
-        get => _drink.Name + " with Extra Whipped Cream";
+        get => _drink.Name;
         set => _drink.Name = value;
     }
 
     public string Description
     {
-        get => _drink.Description + " topped with extra whipped cream.";
+        get => _drink.Description;
         set => _drink.Description = value;
     }
 
     public decimal Price
     {
-        get => _drink.Price + 0.50m; // Adding extra cost for whipped cream
+        get => _drink.Price + 0.50m; 
         set => _drink.Price = value;
     }
 
@@ -39,7 +39,7 @@ public class ExtraWhippedDecorator : IDrink
 
     public int Calories
     {
-        get => _drink.Calories + 100; // Adding calories for whipped cream
+        get => _drink.Calories + 100; 
         set => _drink.Calories = value;
     }
 

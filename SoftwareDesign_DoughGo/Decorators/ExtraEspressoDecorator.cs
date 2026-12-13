@@ -15,19 +15,19 @@ public class ExtraEspressoDecorator : IDrink
 
     public string Name
     {
-        get => _drink.Name + " with Extra Espresso";
+        get => _drink.Name;
         set => _drink.Name = value;
     }
 
     public string Description
     {
-        get => _drink.Description + " This drink has an extra shot of espresso.";
+        get => _drink.Description;
         set => _drink.Description = value;
     }
 
     public decimal Price
     {
-        get => _drink.Price + 0.50m; // Adding $0.50 for extra espresso
+        get => _drink.Price + 0.50m;
         set => _drink.Price = value;
     }
 
@@ -39,13 +39,13 @@ public class ExtraEspressoDecorator : IDrink
 
     public int Calories
     {
-        get => _drink.Calories + 5; // Assuming extra espresso adds 5 calories
+        get => _drink.Calories + 5; 
         set => _drink.Calories = value;
     }
 
     public bool IsCaffeinated
     {
-        get => true; // Extra espresso makes it caffeinated
+        get => true; 
         set => _drink.IsCaffeinated = value;
     }
 

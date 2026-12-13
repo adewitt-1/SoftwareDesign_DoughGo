@@ -1,3 +1,4 @@
+
 @model SoftwareDesign_DoughGo.Models.CoffeeCustomizationViewModel
 
 <div class="coffee-customization">
@@ -7,7 +8,6 @@
             data-bs-toggle="collapse"
             data-bs-target="#coffeeOptions_@Model.CoffeeId"
             aria-expanded="false">
-
         Customize
     </button>
 
@@ -23,41 +23,49 @@
 
             <label asp-for="Size">Size</label>
             <select asp-for="Size" class="form-select mb-2">
-                <option value="Small">Small</option>
-                <option value="Medium">Medium</option>
-                <option value="Large">Large</option>
+                <option value="Small">Small (-$0.50)</option>
+                <option value="Medium">Medium (+$0.00)</option>
+                <option value="Large">Large (+$0.50)</option>
             </select>
 
             <label asp-for="MilkOption">Milk Option</label>
             <select asp-for="MilkOption" class="form-select mb-2">
-                <option value="Whole">Whole</option>
-                <option value="Skim">Skim</option>
-                <option value="Soy">Soy</option>
-                <option value="Almond">Almond</option>
+                <option value="Whole">Whole (+$0.00)</option>
+                <option value="Skim">Skim (+$0.00)</option>
+                <option value="Soy">Soy (+$0.50)</option>
+                <option value="Almond">Almond (+$0.50)</option>
             </select>
 
             <div class="form-check">
                 <input asp-for="ExtraEspresso" class="form-check-input" />
-                <label asp-for="ExtraEspresso">Extra Espresso</label>
+                <label asp-for="ExtraEspresso" class="form-check-label">
+                    Extra Espresso (+$0.50)
+                </label>
             </div>
 
             <div class="form-check">
                 <input asp-for="ExtraWhipped" class="form-check-input" />
-                <label asp-for="ExtraWhipped">Extra Whipped Cream</label>
+                <label asp-for="ExtraWhipped" class="form-check-label">
+                    Extra Whipped Cream (+$0.50)
+                </label>
             </div>
 
             <div class="form-check">
                 <input asp-for="AddDrizzle" class="form-check-input" />
-                <label asp-for="AddDrizzle">Add Drizzle</label>
+                <label asp-for="AddDrizzle" class="form-check-label">
+                    Drizzle (+$0.50)
+                </label>
             </div>
 
             <div class="form-check mb-3">
                 <input asp-for="AddSprinkles" class="form-check-input" />
-                <label asp-for="AddSprinkles">Add Sprinkles</label>
+                <label asp-for="AddSprinkles" class="form-check-label">
+                    Sprinkles (+$0.25)
+                </label>
             </div>
 
             <button type="submit" class="btn menu-button w-100">
-                Add to Cart
+                Review Customization
             </button>
 
         </form>

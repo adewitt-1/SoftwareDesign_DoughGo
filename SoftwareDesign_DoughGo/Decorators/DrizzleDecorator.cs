@@ -15,19 +15,19 @@ public class DrizzleDecorator : IMenuItem
 
     public string Name
     {
-        get { return _menuItem.Name + " with Drizzle"; }
+        get { return _menuItem.Name; }
         set { _menuItem.Name = value; }
     }
 
     public string Description
     {
-        get { return _menuItem.Description + " Topped with a delicious drizzle."; }
+        get { return _menuItem.Description; }
         set { _menuItem.Description = value; }
     }
 
     public decimal Price
     {
-        get { return _menuItem.Price + 0.50m; } // Adding a fixed price for the drizzle
+        get { return _menuItem.Price + 0.50m; } 
         set { _menuItem.Price = value; }
     }
 
@@ -39,7 +39,7 @@ public class DrizzleDecorator : IMenuItem
 
     public int Calories
     {
-        get { return _menuItem.Calories + 50; } // Adding calories for the drizzle
+        get { return _menuItem.Calories + 50; } 
         set { _menuItem.Calories = value; }
     }
 }

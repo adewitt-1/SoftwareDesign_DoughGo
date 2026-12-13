@@ -1,26 +1,109 @@
+
 @model SoftwareDesign_DoughGo.Models.CustomizedCoffeeViewModel
 
-<h1>Your Customized Coffee</h1>
+@{
+    ViewData["Title"] = "Your Customized Coffee";
+}
 
-<div class="card menu-card" style="max-width: 400px;">
-    <img src="@Model.ImageUrl" class="menu-image" />
+<div class="customized-heading">
+    <p class="hero-subtitle">MADE JUST FOR YOU</p>
 
-    <div class="card-body">
-        <h4>@Model.Name</h4>
+    <h1>Your Coffee, <span>Your Way.</span></h1>
 
-        <p>@Model.Description</p>
+    <p>Your perfect cup, customized just how you like it.</p>
+</div>
 
-        <p>@Model.Calories calories</p>
+<div class="customized-card">
+    <div class="customized-details">
 
-        <p>Size: @Model.Size</p>
-        <p>Milk Option: @Model.MilkOption</p>
-        <p>Extra Espresso: @Model.ExtraEspresso</p>
-        <p>Extra Whipped Cream: @Model.ExtraWhipped</p>
-        <p>Drizzle: @Model.AddDrizzle</p>
-        <p>Sprinkles: @Model.AddSprinkles</p>
+        <div class="customized-icon">
+            ☕
+        </div>
 
-        <h5 class="menu-price">
-            $@Model.Price.ToString("0.00")
-        </h5>
+        <h2>@Model.Name</h2>
+
+        <p class="customized-description">
+            @Model.Description
+        </p>
+
+
+        <div class="customized-section">
+            <h5>Your Coffee</h5>
+
+            <div class="customized-option">
+                <span>Size</span>
+                <strong>@Model.Size</strong>
+            </div>
+
+            <div class="customized-option">
+                <span>Milk</span>
+                <strong>@Model.MilkOption</strong>
+            </div>
+
+            <div class="customized-option">
+                <span>Calories</span>
+                <strong>@Model.Calories</strong>
+            </div>
+        </div>
+
+
+        <div class="customized-section">
+            <h5>Your Extras</h5>
+
+            @if (Model.ExtraEspresso)
+            {
+                <div class="customized-tag">
+                    Extra Espresso (+$0.50)
+                </div>
+            }
+
+            @if (Model.ExtraWhipped)
+            {
+                <div class="customized-tag">
+                    Extra Whipped Cream (+$0.50)
+                </div>
+            }
+
+            @if (Model.AddDrizzle)
+            {
+                <div class="customized-tag">
+                    Drizzle (+$0.50)
+                </div>
+            }
+
+            @if (Model.AddSprinkles)
+            {
+                <div class="customized-tag">
+                    Sprinkles (+$0.25)
+                </div>
+            }
+
+            @if (!Model.ExtraEspresso &&
+                 !Model.ExtraWhipped &&
+                 !Model.AddDrizzle &&
+                 !Model.AddSprinkles)
+            {
+                <p class="text-muted">
+                    No additional toppings selected.
+                </p>
+            }
+        </div>
+
+        <!-- Final Price -->
+        <div class="customized-price">
+            <span>Your Total</span>
+
+            <strong>
+                $@Model.Price.ToString("0.00")
+            </strong>
+        </div>
+
+        <!-- Navigation -->
+        <a asp-controller="Menu"
+           asp-action="Index"
+           class="menu-button customized-back">
+            Back to Menu
+        </a>
+
     </div>
 </div>

@@ -17,7 +17,7 @@ public class MilkOptionDecorator : IDrink
 
     public string Name
     {
-        get => drink.Name + " with " + milkOption + " Milk";
+        get => drink.Name;
         set => drink.Name = value;
     }
 

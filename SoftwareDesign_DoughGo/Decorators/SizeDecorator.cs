@@ -68,11 +68,11 @@ public class SizeDecorator : IDrink
         switch (size.ToLower())
         {
             case "small":
-                return 0.00m; 
+                return -0.50m; 
             case "medium":
-                return 0.50m; 
+                return 0.00m; 
             case "large":
-                return 1.00m; 
+                return 0.50m; 
             default:
                 return 0.00m; 
         }
