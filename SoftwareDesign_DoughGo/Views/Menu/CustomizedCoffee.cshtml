@@ -5,103 +5,93 @@
     ViewData["Title"] = "Your Customized Coffee";
 }
 
-<div class="customized-heading">
-    <p class="hero-subtitle">MADE JUST FOR YOU</p>
-
-    <h1>Your Coffee, <span>Your Way.</span></h1>
-
-    <p>Your perfect cup, customized just how you like it.</p>
+<div class="coffee-result-heading">
+    <p class="hero-subtitle">YOUR ORDER, YOUR WAY</p>
+    <h1>A Little Cup of <span>Happiness.</span></h1>
+    <p>Freshly customized, just for you.</p>
 </div>
 
-<div class="customized-card">
-    <div class="customized-details">
+<div class="coffee-result-card">
 
-        <div class="customized-icon">
-            ☕
-        </div>
+    <div class="coffee-result-top">
+        <div class="coffee-result-icon">☕</div>
 
+        <p class="coffee-result-label">YOUR CREATION</p>
         <h2>@Model.Name</h2>
+        <p class="coffee-result-description">@Model.Description</p>
+    </div>
 
-        <p class="customized-description">
-            @Model.Description
-        </p>
+    <div class="coffee-result-content">
 
-
-        <div class="customized-section">
+        <div class="result-section">
             <h5>Your Coffee</h5>
 
-            <div class="customized-option">
-                <span>Size</span>
-                <strong>@Model.Size</strong>
-            </div>
+            <div class="result-options">
+                <div class="result-option">
+                    <span>Size</span>
+                    <strong>@Model.Size</strong>
+                </div>
 
-            <div class="customized-option">
-                <span>Milk</span>
-                <strong>@Model.MilkOption</strong>
-            </div>
+                <div class="result-option">
+                    <span>Milk</span>
+                    <strong>@Model.MilkOption</strong>
+                </div>
 
-            <div class="customized-option">
-                <span>Calories</span>
-                <strong>@Model.Calories</strong>
+                <div class="result-option">
+                    <span>Calories</span>
+                    <strong>@Model.Calories</strong>
+                </div>
             </div>
         </div>
 
+        <div class="result-section">
+            <h5>The Little Extras</h5>
 
-        <div class="customized-section">
-            <h5>Your Extras</h5>
+            <div class="result-tags">
+                @if (Model.ExtraEspresso)
+                {
+                    <span class="result-tag">☕ Extra Espresso</span>
+                }
 
-            @if (Model.ExtraEspresso)
-            {
-                <div class="customized-tag">
-                    Extra Espresso (+$0.50)
-                </div>
-            }
+                @if (Model.ExtraWhipped)
+                {
+                    <span class="result-tag">Extra Whipped Cream</span>
+                }
 
-            @if (Model.ExtraWhipped)
-            {
-                <div class="customized-tag">
-                    Extra Whipped Cream (+$0.50)
-                </div>
-            }
+                @if (Model.AddDrizzle)
+                {
+                    <span class="result-tag">Drizzle</span>
+                }
 
-            @if (Model.AddDrizzle)
-            {
-                <div class="customized-tag">
-                    Drizzle (+$0.50)
-                </div>
-            }
+                @if (Model.AddSprinkles)
+                {
+                    <span class="result-tag">Sprinkles</span>
+                }
 
-            @if (Model.AddSprinkles)
-            {
-                <div class="customized-tag">
-                    Sprinkles (+$0.25)
-                </div>
-            }
-
-            @if (!Model.ExtraEspresso &&
-                 !Model.ExtraWhipped &&
-                 !Model.AddDrizzle &&
-                 !Model.AddSprinkles)
-            {
-                <p class="text-muted">
-                    No additional toppings selected.
-                </p>
-            }
+                @if (!Model.ExtraEspresso &&
+                     !Model.ExtraWhipped &&
+                     !Model.AddDrizzle &&
+                     !Model.AddSprinkles)
+                {
+                    <p class="result-empty">
+                        Sometimes simple is best. No extras selected!
+                    </p>
+                }
+            </div>
         </div>
 
-        <!-- Final Price -->
-        <div class="customized-price">
-            <span>Your Total</span>
+        <div class="result-total">
+            <div>
+                <p>Your Customized Total</p>
+                <span>Made fresh and ready to go!</span>
+            </div>
 
-            <strong>
-                $@Model.Price.ToString("0.00")
-            </strong>
+            <strong>$@Model.Price.ToString("0.00")</strong>
         </div>
 
-        <!-- Navigation -->
         <a asp-controller="Menu"
            asp-action="Index"
-           class="menu-button customized-back">
+           class="result-back-button">
             Back to Menu
         </a>
 

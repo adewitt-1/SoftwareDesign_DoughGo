@@ -17,7 +17,7 @@ public class SizeDecorator : IDrink
 
     public string Name
     {
-        get => " (" + size + ")" + coffee.Name;
+        get => " (" + size + ") " + coffee.Name;
         set => coffee.Name = value;
     }
 
