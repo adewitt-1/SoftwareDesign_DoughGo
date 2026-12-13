@@ -1,0 +1,26 @@
+@model SoftwareDesign_DoughGo.Models.CustomizedCoffeeViewModel
+
+<h1>Your Customized Coffee</h1>
+
+<div class="card menu-card" style="max-width: 400px;">
+    <img src="@Model.ImageUrl" class="menu-image" />
+
+    <div class="card-body">
+        <h4>@Model.Name</h4>
+
+        <p>@Model.Description</p>
+
+        <p>@Model.Calories calories</p>
+
+        <p>Size: @Model.Size</p>
+        <p>Milk Option: @Model.MilkOption</p>
+        <p>Extra Espresso: @Model.ExtraEspresso</p>
+        <p>Extra Whipped Cream: @Model.ExtraWhipped</p>
+        <p>Drizzle: @Model.AddDrizzle</p>
+        <p>Sprinkles: @Model.AddSprinkles</p>
+
+        <h5 class="menu-price">
+            $@Model.Price.ToString("0.00")
+        </h5>
+    </div>
+</div>
