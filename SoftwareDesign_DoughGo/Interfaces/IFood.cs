@@ -1,3 +1,5 @@
+// ONLY FOOD MENU ITEMS
+
 public interface IFood : IMenuItem
 {
     bool IsVegan { get; set; }

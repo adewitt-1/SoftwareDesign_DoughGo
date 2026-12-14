@@ -3,6 +3,7 @@ using SoftwareDesign_DoughGo.Models;
 
 namespace SoftwareDesign_DoughGo.Data
 {
+    // USES SQLITE!
     public class ApplicationDbContext : DbContext
     {
         public ApplicationDbContext(
@@ -14,6 +15,7 @@ namespace SoftwareDesign_DoughGo.Data
         public DbSet<Donut> Donuts { get; set; }
         public DbSet<Coffee> Coffees { get; set; }
 
+        // DATABASE SEEDING - Alternative to hardcoding elsewhere!
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

@@ -2,6 +2,8 @@ public class DrizzleDecorator : IMenuItem
 {
     private readonly IMenuItem _menuItem;
 
+
+    // AVAILABLE FOR DONUTS & COFFEE; UPDATES PRICE & CALORIES
     public DrizzleDecorator(IMenuItem menuItem)
     {
         _menuItem = menuItem;

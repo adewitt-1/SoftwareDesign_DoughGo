@@ -3,6 +3,9 @@ public class SizeDecorator : IDrink
     private IDrink coffee;
     private string size;
 
+
+   // COFFEE CUSTOMIZATION; UPDATES PRICE & CALORIES
+    // ALLOWS PARAMETER & CALCULATES FROM IT
     public SizeDecorator(IDrink drink, string size)
     {
         this.coffee = drink;
@@ -15,6 +18,8 @@ public class SizeDecorator : IDrink
         set => coffee.Id = value;
     }
 
+
+    // MENTIONS SIZE IN CUSTOMIZED COFFEE NAME
     public string Name
     {
         get => " (" + size + ") " + coffee.Name;
@@ -63,6 +68,8 @@ public class SizeDecorator : IDrink
         set => coffee.AddedFlavor = value;
     }
 
+
+    // UPDATES PRICE BASED ON PARAMETER
     private decimal GetSizePrice()
     {
         switch (size.ToLower())
@@ -78,6 +85,8 @@ public class SizeDecorator : IDrink
         }
     }
 
+
+    // UPDATES CALORIES BASED ON PARAMETER
     private int GetSizeCalories()
     {
         switch (size.ToLower())

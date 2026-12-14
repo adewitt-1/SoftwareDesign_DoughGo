@@ -13,6 +13,7 @@ public class MenuController : Controller
 
     private readonly ApplicationDbContext _context;
 
+    // USES MENU SERVICE TO GATHER DONUTS & COFFEES
     public MenuController(
         MenuService menuService,
         ApplicationDbContext context)
@@ -21,6 +22,7 @@ public class MenuController : Controller
         _context = context;
     }
 
+    // PASSES MENU VIEW MODEL RESULTS TO VIEW FOR DISPLAY
     public IActionResult Index()
     {
         var menu = _menuService.GetMenu();
@@ -28,6 +30,8 @@ public class MenuController : Controller
     }
 
     
+    // GATHERS COFFEE CUSTOMIZATIONS THROUGH VIEW MODEL
+    // COPIES ITEM, APPLIES DECORATORS, NEW VIEW MODEL, SEND TO VIEW
     [HttpPost]
     public IActionResult CustomizeCoffee(CoffeeCustomizationViewModel model)
     {
@@ -97,6 +101,8 @@ public class MenuController : Controller
     }
 
 
+    // GATHERS DONUT CUSTOMIZATIONS THROUGH VIEW MODEL
+    // COPIES ITEM, APPLIES DECORATORS, NEW VIEW MODEL, SEND TO VIEW
     [HttpPost]
     public IActionResult CustomizeDonut(DonutCustomizationViewModel model)
     {

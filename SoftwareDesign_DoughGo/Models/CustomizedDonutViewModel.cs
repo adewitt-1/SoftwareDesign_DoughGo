@@ -1,6 +1,7 @@
 
 namespace SoftwareDesign_DoughGo.Models
 {
+    // HOLDS FINALIZED CUSTOMIZATION INFORMATION
     public class CustomizedDonutViewModel
     {
         public string Name { get; set; }

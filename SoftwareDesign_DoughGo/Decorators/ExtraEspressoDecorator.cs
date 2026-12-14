@@ -2,6 +2,9 @@ public class ExtraEspressoDecorator : IDrink
 {
     private readonly IDrink _drink;
 
+
+    // COFFEE CUSTOMIZATION; UPDATES PRICE & CALORIES
+    // SETS CAFFEINATED TO TRUE (ESPRESSO)
     public ExtraEspressoDecorator(IDrink drink)
     {
         _drink = drink;

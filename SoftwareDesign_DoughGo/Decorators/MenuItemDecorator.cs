@@ -2,6 +2,8 @@ public class MenuItemDecorator : IMenuItem
 {
     private readonly IMenuItem _menuItem;
 
+
+    // BASE LINE DECORATOR
     public MenuItemDecorator(IMenuItem menuItem)
     {
         _menuItem = menuItem;

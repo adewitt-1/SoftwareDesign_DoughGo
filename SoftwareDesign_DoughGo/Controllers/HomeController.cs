@@ -6,6 +6,7 @@ namespace SoftwareDesign_DoughGo.Controllers;
 
 public class HomeController : Controller
 {
+    // HANDLES REQUESTS RELATED TO HOME PAGE
     public IActionResult Index()
     {
         return View();

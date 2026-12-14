@@ -1,3 +1,5 @@
+// ONLY DRINK MENU ITEMS
+
 public interface IDrink : IMenuItem
 {
     bool IsCaffeinated { get; set; }

@@ -1,6 +1,8 @@
 
 namespace SoftwareDesign_DoughGo.Models
 {
+    // HOLDS DONUT CUSTOMIZATION OPTIONS
+    // WILL RECEIVE FROM CUSTOMIZATION FORM
     public class DonutCustomizationViewModel
     {
         public int DonutId { get; set; }

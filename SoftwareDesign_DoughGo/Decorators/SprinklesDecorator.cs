@@ -2,6 +2,8 @@ public class SprinklesDecorator : IMenuItem
 {
     private readonly IMenuItem _menuItem;
 
+
+    // AVAILABLE FOR DONUTS & COFFEE; UPDATES PRICE & CALORIES
     public SprinklesDecorator(IMenuItem menuItem)
     {
         _menuItem = menuItem;

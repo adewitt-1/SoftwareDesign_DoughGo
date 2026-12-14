@@ -1,3 +1,5 @@
+// FOR ALL MENU ITEMS
+
 public interface IMenuItem
 {
     int Id { get; set; }

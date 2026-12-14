@@ -3,6 +3,9 @@ public class MilkOptionDecorator : IDrink
     private IDrink drink;
     private string milkOption;
 
+
+    // COFFEE CUSTOMIZATION; UPDATES PRICE & CALORIES
+    // ALLOWS PARAMETER & CALCULATES FROM IT
     public MilkOptionDecorator(IDrink drink, string milkOption)
     {
         this.drink = drink;
@@ -63,6 +66,8 @@ public class MilkOptionDecorator : IDrink
         set => drink.AddedFlavor = value;
     }
 
+
+    // UPDATES PRICE BASED ON PARAMETER
     private decimal GetMilkOptionPrice()
     {
         switch (milkOption)
@@ -80,6 +85,8 @@ public class MilkOptionDecorator : IDrink
         }
     }
 
+
+    // UPDATES CALORIES BASED ON PARAMETER
     private int GetMilkOptionCalories()
     {
         switch (milkOption)

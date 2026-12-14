@@ -1,5 +1,7 @@
 namespace SoftwareDesign_DoughGo.Models
 {
+    // HOLDS COFFEE CUSTOMIZATION OPTIONS
+    // WILL RECEIVE FROM CUSTOMIZATION FORM
     public class CoffeeCustomizationViewModel
     {
         public int CoffeeId { get; set; }

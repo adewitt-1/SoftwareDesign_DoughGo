@@ -2,6 +2,8 @@ public class CartService
 {
     private readonly List<IMenuItem> _cartItems;
 
+
+    // BASE LINE SERVICE OPERATIONS
     public CartService()
     {
         _cartItems = new List<IMenuItem>();
