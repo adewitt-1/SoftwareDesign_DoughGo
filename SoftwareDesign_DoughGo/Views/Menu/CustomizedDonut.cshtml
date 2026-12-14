@@ -1,0 +1,105 @@
+
+@model SoftwareDesign_DoughGo.Models.CustomizedDonutViewModel
+
+@{
+    ViewData["Title"] = "Your Customized Donut";
+}
+
+<div class="donut-result-heading">
+    <p class="hero-subtitle">MADE JUST FOR YOU</p>
+
+    <h1>Your Donut, <span>Your Way.</span></h1>
+
+    <p>A little extra sweetness makes everything better.</p>
+</div>
+
+<div class="donut-result-card">
+
+    <div class="donut-result-top">
+        <div class="donut-result-icon">🍩</div>
+
+        <p class="donut-result-label">YOUR CREATION</p>
+
+        <h2>@Model.Name</h2>
+
+        <p class="donut-result-description">
+            @Model.Description
+        </p>
+    </div>
+
+    <div class="donut-result-content">
+
+        <div class="donut-result-section">
+            <h5>Your Donut</h5>
+
+            <div class="donut-result-options">
+
+                <div class="donut-result-option">
+                    <span>Shape</span>
+                    <strong>@Model.DonutShape</strong>
+                </div>
+
+                <div class="donut-result-option">
+                    <span>Calories</span>
+                    <strong>@Model.Calories</strong>
+                </div>
+
+                <div class="donut-result-option">
+                    <span>Vegan</span>
+                    <strong>@(Model.IsVegan ? "Yes" : "No")</strong>
+                </div>
+
+                <div class="donut-result-option">
+                    <span>Served Warm</span>
+                    <strong>@(Model.IsServedWarm ? "Yes" : "No")</strong>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="donut-result-section">
+            <h5>The Little Extras</h5>
+
+            <div class="donut-result-tags">
+
+                @if (Model.AddDrizzle)
+                {
+                    <span class="donut-result-tag">
+                        Drizzle (+$0.50)
+                    </span>
+                }
+
+                @if (Model.AddSprinkles)
+                {
+                    <span class="donut-result-tag">
+                        Sprinkles (+$0.25)
+                    </span>
+                }
+
+                @if (!Model.AddDrizzle && !Model.AddSprinkles)
+                {
+                    <p class="donut-result-empty">
+                        No extras selected. Sometimes simple is best!
+                    </p>
+                }
+
+            </div>
+        </div>
+
+        <div class="donut-result-total">
+            <div>
+                <p>Your Customized Total</p>
+                <span>Freshly made and ready to go!</span>
+            </div>
+
+            <strong>$@Model.Price.ToString("0.00")</strong>
+        </div>
+
+        <a asp-controller="Menu"
+           asp-action="Index"
+           class="donut-result-back-button">
+            Back to Menu
+        </a>
+
+    </div>
+</div>

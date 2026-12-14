@@ -97,6 +97,62 @@ public class MenuController : Controller
     }
 
 
+    [HttpPost]
+    public IActionResult CustomizeDonut(DonutCustomizationViewModel model)
+    {
+        var originalDonut = _context.Donuts
+            .AsNoTracking()
+            .FirstOrDefault(d => d.Id == model.DonutId);
+
+        if (originalDonut == null)
+            return NotFound();
+
+        // COPY
+        IFood donut = new Donut
+        {
+            Id = originalDonut.Id,
+            Name = originalDonut.Name,
+            Description = originalDonut.Description,
+            Price = originalDonut.Price,
+            ImageUrl = originalDonut.ImageUrl,
+            Calories = originalDonut.Calories,
+            IsVegan = originalDonut.IsVegan,
+            IsServedWarm = originalDonut.IsServedWarm,
+            DonutShape = originalDonut.DonutShape
+        };
+
+
+        // DECORATORS
+        IMenuItem customizedDonut = donut;
+
+        if (model.AddDrizzle)
+            customizedDonut = new DrizzleDecorator(customizedDonut);
+
+        if (model.AddSprinkles)
+            customizedDonut = new SprinklesDecorator(customizedDonut);
+
+
+        // VIEW MODEL
+        var result = new CustomizedDonutViewModel
+        {
+            Name = customizedDonut.Name,
+            Description = customizedDonut.Description,
+            Price = customizedDonut.Price,
+
+            Calories = donut.Calories,
+            IsVegan = donut.IsVegan,
+            IsServedWarm = donut.IsServedWarm,
+            DonutShape = donut.DonutShape,
+
+            AddDrizzle = model.AddDrizzle,
+            AddSprinkles = model.AddSprinkles
+        };
+
+        return View("CustomizedDonut", result);
+    }
+
+
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

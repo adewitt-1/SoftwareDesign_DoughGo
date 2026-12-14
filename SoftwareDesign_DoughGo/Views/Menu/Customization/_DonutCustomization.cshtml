@@ -1,0 +1,51 @@
+
+@model SoftwareDesign_DoughGo.Models.DonutCustomizationViewModel
+
+<div class="donut-customization">
+
+    <button class="btn menu-button w-100"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#donutOptions_@Model.DonutId"
+            aria-expanded="false">
+        Customize
+    </button>
+
+    <div class="collapse mt-3" id="donutOptions_@Model.DonutId">
+
+        <form asp-controller="Menu"
+              asp-action="CustomizeDonut"
+              method="post">
+
+            <input type="hidden" asp-for="DonutId" />
+
+            <h6>Customize Your Donut</h6>
+
+            <div class="form-check">
+                <input asp-for="AddDrizzle"
+                       class="form-check-input" />
+
+                <label asp-for="AddDrizzle"
+                       class="form-check-label">
+                    Add Drizzle (+$0.50)
+                </label>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="AddSprinkles"
+                       class="form-check-input" />
+
+                <label asp-for="AddSprinkles"
+                       class="form-check-label">
+                    Add Sprinkles (+$0.25)
+                </label>
+            </div>
+
+            <button type="submit"
+                    class="btn menu-button w-100">
+                Review Customization
+            </button>
+
+        </form>
+    </div>
+</div>

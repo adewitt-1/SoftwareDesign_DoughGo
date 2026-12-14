@@ -25,6 +25,12 @@
                         <p class="menu-price">
                             $@donut.Price.ToString("0.00")
                         </p>
+                        @await Html.PartialAsync(
+                        "Customization/_DonutCustomization",
+                        new DonutCustomizationViewModel
+                        {
+                            DonutId = donut.Id
+                        })
                     </div>
                 </div>
             </div>
